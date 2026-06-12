@@ -1,0 +1,71 @@
+{
+  "stage_code": "1001C_LOW_COST_SUGGESTION_ENGINE_RULE_FIXTURE",
+  "final_status_target": "XIAOJIAO_LOW_COST_SUGGESTION_ENGINE_RULE_FIXTURE_PASS",
+  "items": [
+    {
+      "id": "source_gate_1001B_acceptance",
+      "label": "1001B acceptance decision exists",
+      "pass": true
+    },
+    {
+      "id": "fixture_exists",
+      "label": "suggestion rule fixture exists",
+      "pass": true
+    },
+    {
+      "id": "status_notice_template",
+      "label": "status notice template passes",
+      "pass": true
+    },
+    {
+      "id": "reminder_template",
+      "label": "reminder template passes",
+      "pass": true
+    },
+    {
+      "id": "gap_notice_template",
+      "label": "gap notice template passes",
+      "pass": true
+    },
+    {
+      "id": "onboarding_guide_template",
+      "label": "onboarding guide template passes",
+      "pass": true
+    },
+    {
+      "id": "confirmation_template",
+      "label": "confirmation template passes",
+      "pass": true
+    },
+    {
+      "id": "all_suggestions_zero_token",
+      "label": "all suggestions are zero-token structured templates",
+      "pass": true
+    },
+    {
+      "id": "attach_to_required",
+      "label": "all suggestions attach to a work object",
+      "pass": true
+    },
+    {
+      "id": "no_teacher_internal_terms",
+      "label": "teacher-facing suggestion text avoids internal terms",
+      "pass": true
+    },
+    {
+      "id": "no_provider_model_call",
+      "label": "no provider/model call",
+      "pass": true
+    },
+    {
+      "id": "no_runtime_or_real_ui",
+      "label": "no runtime or real UI",
+      "pass": true
+    },
+    {
+      "id": "manifest_zip_alignment",
+      "label": "manifest and ZIP alignment",
+      "pass": true
+    }
+  ]
+}

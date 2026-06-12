@@ -1,0 +1,257 @@
+{
+  "fixture_id": "low_cost_suggestion_rule_fixture_1001C",
+  "stage_code": "1001C_LOW_COST_SUGGESTION_ENGINE_RULE_FIXTURE",
+  "fixture_type": "static_suggestion_rule_fixture_only",
+  "work_state_snapshot": {
+    "teacher_profile": {
+      "teacher_id": "fixture_teacher_art_primary_001",
+      "display_name": "王老师",
+      "role": "primary_art_teacher"
+    },
+    "temporal_state": {
+      "date": "2026-06-13",
+      "semester_week": 4,
+      "weekday": "Saturday"
+    },
+    "work_objects": [
+      {
+        "id": "workspace_2026_spring",
+        "type": "workspace",
+        "teacher_label": "工作空间",
+        "status": "ready"
+      },
+      {
+        "id": "lesson_G4_A2_L003",
+        "type": "lesson",
+        "teacher_label": "四年级第2课",
+        "draft_status": "ready",
+        "current_action": "review_draft"
+      },
+      {
+        "id": "handout_G4_A2_L003",
+        "type": "handout",
+        "teacher_label": "四年级第2课学习单",
+        "due_day": "周五",
+        "recommended_prepare_day": "今天",
+        "status": "not_started"
+      },
+      {
+        "id": "teaching_work_plan_2026_spring",
+        "type": "teaching_work_plan",
+        "teacher_label": "教学工作计划",
+        "catalog_status": "missing",
+        "progress_review_required": true
+      },
+      {
+        "id": "weekly_work_graph_W04",
+        "type": "weekly_work_graph",
+        "teacher_label": "本周工作图谱",
+        "available_after": "teaching_work_plan_confirmed",
+        "status": "available"
+      }
+    ]
+  },
+  "suggestion_templates": [
+    {
+      "template_id": "status_draft_ready",
+      "family": "status_notice",
+      "source": "structured_template",
+      "template_text": "{lesson_label}草稿已生成，要查看吗？",
+      "required_slots": [
+        "lesson_label"
+      ],
+      "default_actions": [
+        "查看草稿",
+        "稍后处理"
+      ]
+    },
+    {
+      "template_id": "reminder_handout_due",
+      "family": "reminder",
+      "source": "structured_template",
+      "template_text": "{due_day}的{artifact_label}建议{recommended_day}生成。",
+      "required_slots": [
+        "due_day",
+        "artifact_label",
+        "recommended_day"
+      ],
+      "default_actions": [
+        "生成学习单",
+        "先不处理"
+      ]
+    },
+    {
+      "template_id": "gap_catalog_missing",
+      "family": "gap_notice",
+      "source": "structured_template",
+      "template_text": "教材目录还没补，进度安排我会先标记待复核。",
+      "required_slots": [],
+      "default_actions": [
+        "补教材目录",
+        "继续草稿"
+      ]
+    },
+    {
+      "template_id": "guide_workspace_ready",
+      "family": "onboarding_guide",
+      "source": "structured_template",
+      "template_text": "工作空间已建立，要先生成计划吗？",
+      "required_slots": [],
+      "default_actions": [
+        "生成计划",
+        "先看看今天"
+      ]
+    },
+    {
+      "template_id": "confirmation_week_graph_available",
+      "family": "confirmation",
+      "source": "structured_template",
+      "template_text": "已确认，本周工作图谱现在可以生成。",
+      "required_slots": [],
+      "default_actions": [
+        "生成本周工作图谱",
+        "稍后生成"
+      ]
+    }
+  ],
+  "suggestion_cases": [
+    {
+      "case_id": "case_status_draft_ready",
+      "trigger": {
+        "work_object": "lesson_G4_A2_L003",
+        "condition": "draft_status == ready"
+      },
+      "expected_output": {
+        "suggestion_id": "sugg_status_draft_ready_L003",
+        "family": "status_notice",
+        "template_id": "status_draft_ready",
+        "source": "structured_template",
+        "attach_to": "lesson_G4_A2_L003",
+        "teacher_text": "四年级第2课草稿已生成，要查看吗？",
+        "actions": [
+          "查看草稿",
+          "稍后处理"
+        ],
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      }
+    },
+    {
+      "case_id": "case_reminder_handout_due",
+      "trigger": {
+        "work_object": "handout_G4_A2_L003",
+        "condition": "due_day == 周五 and recommended_prepare_day == 今天"
+      },
+      "expected_output": {
+        "suggestion_id": "sugg_reminder_handout_due_L003",
+        "family": "reminder",
+        "template_id": "reminder_handout_due",
+        "source": "structured_template",
+        "attach_to": "handout_G4_A2_L003",
+        "teacher_text": "周五的四年级第2课学习单建议今天生成。",
+        "actions": [
+          "生成学习单",
+          "先不处理"
+        ],
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      }
+    },
+    {
+      "case_id": "case_gap_catalog_missing",
+      "trigger": {
+        "work_object": "teaching_work_plan_2026_spring",
+        "condition": "catalog_status == missing"
+      },
+      "expected_output": {
+        "suggestion_id": "sugg_gap_catalog_missing_plan",
+        "family": "gap_notice",
+        "template_id": "gap_catalog_missing",
+        "source": "structured_template",
+        "attach_to": "teaching_work_plan_2026_spring",
+        "teacher_text": "教材目录还没补，进度安排我会先标记待复核。",
+        "actions": [
+          "补教材目录",
+          "继续草稿"
+        ],
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      }
+    },
+    {
+      "case_id": "case_guide_workspace_ready",
+      "trigger": {
+        "work_object": "workspace_2026_spring",
+        "condition": "status == ready"
+      },
+      "expected_output": {
+        "suggestion_id": "sugg_guide_workspace_ready",
+        "family": "onboarding_guide",
+        "template_id": "guide_workspace_ready",
+        "source": "structured_template",
+        "attach_to": "workspace_2026_spring",
+        "teacher_text": "工作空间已建立，要先生成计划吗？",
+        "actions": [
+          "生成计划",
+          "先看看今天"
+        ],
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      }
+    },
+    {
+      "case_id": "case_confirmation_week_graph_available",
+      "trigger": {
+        "work_object": "weekly_work_graph_W04",
+        "condition": "teaching_work_plan_confirmed == true"
+      },
+      "expected_output": {
+        "suggestion_id": "sugg_confirmation_week_graph_available",
+        "family": "confirmation",
+        "template_id": "confirmation_week_graph_available",
+        "source": "structured_template",
+        "attach_to": "weekly_work_graph_W04",
+        "teacher_text": "已确认，本周工作图谱现在可以生成。",
+        "actions": [
+          "生成本周工作图谱",
+          "稍后生成"
+        ],
+        "model_call_required": false,
+        "provider_called": false,
+        "llm_escalation": false,
+        "token_cost": 0
+      }
+    }
+  ],
+  "deferred_boundaries": [
+    {
+      "id": "complex_pedagogical_wording",
+      "reason": "may require LLM in a later generation or model-candidate stage",
+      "executed_in_1001C": false
+    }
+  ],
+  "boundary_flags": {
+    "real_suggestion_engine_implemented": false,
+    "real_ui_implemented": false,
+    "real_frontend_modified": false,
+    "runtime_connected": false,
+    "provider_model_called": false,
+    "database_written": false,
+    "memory_written": false,
+    "feishu_written": false,
+    "formal_export_created": false,
+    "classroom_student_runtime_connected": false,
+    "old_sealed_stage_modified": false,
+    "full_repo_blind_rename_performed": false,
+    "entered_1000F": false,
+    "entered_1001D": false
+  }
+}
